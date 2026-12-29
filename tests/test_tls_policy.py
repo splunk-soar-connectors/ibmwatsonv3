@@ -31,10 +31,16 @@ class TLSPolicyTests(unittest.TestCase):
     def test_requests_verify_unless_new_opt_out_is_enabled(self):
         source = (ROOT / "watsonv3_connector.py").read_text()
         tree = ast.parse(source)
-        handler = next(node for node in ast.walk(tree) if isinstance(node, ast.FunctionDef) and node.name == "_make_rest_call")
+        handler = next(
+            node
+            for node in ast.walk(tree)
+            if isinstance(node, ast.FunctionDef) and node.name == "_make_rest_call"
+        )
         handler_source = ast.get_source_segment(source, handler)
 
-        self.assertIn("not bool(config.get(consts.WATSONV3_JSON_ALLOW_INSECURE_TLS, False))", handler_source)
+        self.assertIn(
+            "not bool(config.get(consts.WATSONV3_JSON_ALLOW_INSECURE_TLS, False))", handler_source
+        )
         self.assertIn("verify=verify_server_cert", handler_source)
         self.assertNotIn("WATSONV3_JSON_VERIFY_SERVER_CERT", handler_source)
 

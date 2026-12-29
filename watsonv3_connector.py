@@ -50,7 +50,12 @@ class WatsonLanguageTranslatorV3Connector(BaseConnector):
         if response.status_code == 200:
             return RetVal(phantom.APP_SUCCESS, {})
 
-        return RetVal(action_result.set_status(phantom.APP_ERROR, "Empty response and no information in the header"), None)
+        return RetVal(
+            action_result.set_status(
+                phantom.APP_ERROR, "Empty response and no information in the header"
+            ),
+            None,
+        )
 
     def _process_html_response(self, response, action_result):
         # An html response, treat it like an error
@@ -79,14 +84,21 @@ class WatsonLanguageTranslatorV3Connector(BaseConnector):
         try:
             resp_json = r.json()
         except Exception as e:
-            return RetVal(action_result.set_status(phantom.APP_ERROR, f"Unable to parse JSON response. Error: {e!s}"), None)
+            return RetVal(
+                action_result.set_status(
+                    phantom.APP_ERROR, f"Unable to parse JSON response. Error: {e!s}"
+                ),
+                None,
+            )
 
         # Please specify the status codes here
         if 200 <= r.status_code < 399:
             return RetVal(phantom.APP_SUCCESS, resp_json)
 
         # You should process the error returned in the json
-        message = "Error from server. Status Code: {} Data from server: {}".format(r.status_code, r.text.replace("{", "{{").replace("}", "}}"))
+        message = "Error from server. Status Code: {} Data from server: {}".format(
+            r.status_code, r.text.replace("{", "{{").replace("}", "}}")
+        )
 
         return RetVal(action_result.set_status(phantom.APP_ERROR, message), None)
 
@@ -131,16 +143,25 @@ class WatsonLanguageTranslatorV3Connector(BaseConnector):
         try:
             request_func = getattr(requests, method)
         except AttributeError:
-            return RetVal(action_result.set_status(phantom.APP_ERROR, f"Invalid method: {method}"), resp_json)
+            return RetVal(
+                action_result.set_status(phantom.APP_ERROR, f"Invalid method: {method}"), resp_json
+            )
 
         # Create a URL to connect to
         url = self._base_url + "/v3" + endpoint
         verify_server_cert = not bool(config.get(consts.WATSONV3_JSON_ALLOW_INSECURE_TLS, False))
 
         try:
-            r = request_func(url, auth=("apikey", self._api_key), verify=verify_server_cert, **kwargs)
+            r = request_func(
+                url, auth=("apikey", self._api_key), verify=verify_server_cert, **kwargs
+            )
         except Exception as e:
-            return RetVal(action_result.set_status(phantom.APP_ERROR, f"Error Connecting to server. Details: {e!s}"), resp_json)
+            return RetVal(
+                action_result.set_status(
+                    phantom.APP_ERROR, f"Error Connecting to server. Details: {e!s}"
+                ),
+                resp_json,
+            )
 
         return self._process_response(r, action_result)
 
@@ -150,7 +171,9 @@ class WatsonLanguageTranslatorV3Connector(BaseConnector):
 
         self.save_progress("Connecting to watson language translator")
         # make rest call
-        ret_val, response = self._make_rest_call(f"/identifiable_languages?version={self._version}", action_result)
+        ret_val, response = self._make_rest_call(
+            f"/identifiable_languages?version={self._version}", action_result
+        )
 
         if phantom.is_fail(ret_val):
             # the call to the 3rd party device or service failed, action result should contain all the error details
@@ -177,7 +200,13 @@ class WatsonLanguageTranslatorV3Connector(BaseConnector):
 
         # make rest call
         self.debug_print("Making REST Call")
-        ret_val, response = self._make_rest_call(f"/identify?version={self._version}", action_result, method="post", headers=headers, json=json)
+        ret_val, response = self._make_rest_call(
+            f"/identify?version={self._version}",
+            action_result,
+            method="post",
+            headers=headers,
+            json=json,
+        )
 
         if phantom.is_fail(ret_val):
             return action_result.get_status()
@@ -208,7 +237,9 @@ class WatsonLanguageTranslatorV3Connector(BaseConnector):
 
         # make rest call
         self.debug_print("Making REST Call")
-        ret_val, response = self._make_rest_call(f"/identifiable_languages?version={self._version}", action_result)
+        ret_val, response = self._make_rest_call(
+            f"/identifiable_languages?version={self._version}", action_result
+        )
 
         if phantom.is_fail(ret_val):
             return action_result.get_status()
@@ -259,14 +290,20 @@ class WatsonLanguageTranslatorV3Connector(BaseConnector):
 
         if "model_id" not in param:
             if "source" not in param or "target" not in param:
-                return action_result.set_status(phantom.APP_ERROR, "Please specify either model_id or source and target to use")
+                return action_result.set_status(
+                    phantom.APP_ERROR, "Please specify either model_id or source and target to use"
+                )
 
         headers = {"accept": "application/json"}
 
         # make rest call
         self.debug_print("Making REST Call")
         ret_val, response = self._make_rest_call(
-            f"/translate?version={self._version}", action_result, headers=headers, json=param, method="post"
+            f"/translate?version={self._version}",
+            action_result,
+            headers=headers,
+            json=param,
+            method="post",
         )
 
         if phantom.is_fail(ret_val):
@@ -339,7 +376,9 @@ def main():
     argparser.add_argument("input_test_json", help="Input Test JSON file")
     argparser.add_argument("-u", "--username", help="username", required=False)
     argparser.add_argument("-p", "--password", help="password", required=False)
-    argparser.add_argument("-v", "--verify", action="store_true", help="verify", required=False, default=False)
+    argparser.add_argument(
+        "-v", "--verify", action="store_true", help="verify", required=False, default=False
+    )
 
     args = argparser.parse_args()
     session_id = None
@@ -372,7 +411,9 @@ def main():
             headers["Referer"] = login_url
 
             print("Logging into Platform to get the session id")
-            r2 = requests.post(login_url, verify=verify, data=data, headers=headers, timeout=consts.DEFAULT_TIMEOUT)
+            r2 = requests.post(
+                login_url, verify=verify, data=data, headers=headers, timeout=consts.DEFAULT_TIMEOUT
+            )
             session_id = r2.cookies["sessionid"]
         except Exception as e:
             print("Unable to get session id from the platform. Error: " + str(e))
