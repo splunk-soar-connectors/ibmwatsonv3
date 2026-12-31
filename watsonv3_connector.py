@@ -171,7 +171,7 @@ class WatsonLanguageTranslatorV3Connector(BaseConnector):
 
         self.save_progress("Connecting to watson language translator")
         # make rest call
-        ret_val, response = self._make_rest_call(
+        ret_val, _response = self._make_rest_call(
             f"/identifiable_languages?version={self._version}", action_result
         )
 
