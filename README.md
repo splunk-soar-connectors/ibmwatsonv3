@@ -1,7 +1,7 @@
 # Watson - Language Translator V3
 
 Publisher: Splunk <br>
-Connector Version: 2.0.0 <br>
+Connector Version: 2.0.1 <br>
 Product Vendor: IBM <br>
 Product Name: Watson Language Translator V3 <br>
 Minimum Product Version: 7.0.0
