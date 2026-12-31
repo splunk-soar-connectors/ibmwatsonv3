@@ -7,7 +7,7 @@
     "logo": "logo_ibmwatson.svg",
     "logo_dark": "logo_ibmwatson_dark.svg",
     "product_name": "Watson Language Translator V3",
-    "python_version": "3.9, 3.13",
+    "python_version": "3.13",
     "fips_compliant": true,
     "product_version_regex": ".*",
     "publisher": "Splunk",
@@ -16,7 +16,7 @@
     "utctime_updated": "2026-08-04T00:10:08.740632Z",
     "package_name": "phantom_watsonlanguagev3",
     "main_module": "watsonv3_connector.py",
-    "min_phantom_version": "5.1.0",
+    "min_phantom_version": "7.0.0",
     "latest_tested_versions": [
         "Cloud, API Watson V3 tested on August 04, 2021"
     ],
@@ -523,9 +523,6 @@
             "versions": "EQ(*)"
         }
     ],
-    "pip39_dependencies": {
-        "wheel": []
-    },
     "pip313_dependencies": {
         "wheel": []
     }

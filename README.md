@@ -4,7 +4,7 @@ Publisher: Splunk <br>
 Connector Version: 2.0.0 <br>
 Product Vendor: IBM <br>
 Product Name: Watson Language Translator V3 <br>
-Minimum Product Version: 5.1.0
+Minimum Product Version: 7.0.0
 
 Leverage IBM Watson for language translation using API version V3
 
