@@ -24,7 +24,7 @@ class TLSPolicyTests(unittest.TestCase):
         manifest = json.loads((ROOT / "watsonv3.json").read_text())
         configuration = manifest["configuration"]
 
-        self.assertNotIn("verify_server_cert", configuration)
+        assert ("verify_server_cert") not in (configuration)
         self.assertFalse(configuration["allow_insecure_tls"]["default"])
 
     def test_requests_verify_unless_new_opt_out_is_enabled(self):
@@ -37,11 +37,11 @@ class TLSPolicyTests(unittest.TestCase):
         )
         handler_source = ast.get_source_segment(source, handler)
 
-        self.assertIn(
-            "not bool(config.get(consts.WATSONV3_JSON_ALLOW_INSECURE_TLS, False))", handler_source
+        assert ("not bool(config.get(consts.WATSONV3_JSON_ALLOW_INSECURE_TLS, False))") in (
+            handler_source
         )
-        self.assertIn("verify=verify_server_cert", handler_source)
-        self.assertNotIn("WATSONV3_JSON_VERIFY_SERVER_CERT", handler_source)
+        assert ("verify=verify_server_cert") in (handler_source)
+        assert ("WATSONV3_JSON_VERIFY_SERVER_CERT") not in (handler_source)
 
 
 if __name__ == "__main__":
