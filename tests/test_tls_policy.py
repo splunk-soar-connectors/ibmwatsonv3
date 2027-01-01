@@ -25,7 +25,7 @@ class TLSPolicyTests(unittest.TestCase):
         configuration = manifest["configuration"]
 
         assert ("verify_server_cert") not in (configuration)
-        self.assertFalse(configuration["allow_insecure_tls"]["default"])
+        assert not configuration["allow_insecure_tls"]["default"]
 
     def test_requests_verify_unless_new_opt_out_is_enabled(self):
         source = (ROOT / "watsonv3_connector.py").read_text()
